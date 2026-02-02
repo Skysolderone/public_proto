@@ -1,0 +1,77 @@
+
+syntax = "proto3";
+
+package order;
+option go_package="./order";
+
+message PlaceOrderRequest {
+  string symbol = 1;
+  string side = 2;
+  string type = 3;
+  string quantity = 4;
+  string price = 5;
+  string stop_price = 6;
+  string take_profit_price = 7;
+  string stop_loss_price = 8;
+  string leverage = 9;
+}
+
+message PlaceOrderResponse {
+  string order_id = 1;
+  string status = 2;
+  string message = 3;
+  string timestamp = 4;
+}
+
+message GetOrderListRequest {}
+
+message GetOrderListResponse {
+  repeated OrderDetail orders = 1;
+  string total = 2;
+  string page = 3;
+  string page_size = 4;
+  int32 code=5;
+}
+
+message OrderDetail {
+  string order_id = 1;
+  string symbol = 2;
+  string side = 3;
+  string type = 4;
+  string quantity = 5;
+  string price = 6;
+  string stop_price = 7;
+}
+
+
+message GetOrderRequest {
+  string order_id = 1;
+}
+
+message GetOrderResponse {
+  string order_id = 1;
+  string status = 2;
+  string message = 3;
+  string timestamp = 4;
+}
+
+
+message CancelOrderRequest {
+  string order_id = 1;
+}
+
+message CancelOrderResponse {
+  string order_id = 1;
+  string status = 2;
+  string message = 3;
+  string timestamp = 4;
+}
+
+
+
+service Order {
+  rpc PlaceOrder(PlaceOrderRequest) returns(PlaceOrderResponse);
+  rpc GetOrderList(GetOrderListRequest) returns(GetOrderListResponse);
+  rpc GetOrder(GetOrderRequest) returns(GetOrderResponse);
+  rpc CancelOrder(CancelOrderRequest) returns(CancelOrderResponse);
+}
