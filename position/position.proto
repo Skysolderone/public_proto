@@ -1,16 +1,24 @@
 syntax = "proto3";
 
 package position;
-option go_package="./";
+option go_package="./position";
 
-message Request {
-  string ping = 1;
+message GetPositionRequest {
 }
 
-message Response {
-  string pong = 1;
+message PositionList {
+  repeated PositionDetail positions = 1;
+}
+
+message PositionDetail {
+  string symbol = 1;
+  string quantity = 2;
+  string entry_price = 3;
+  string unrealized_pnl = 4;
+  string liquidation_price = 5;
+  string side = 6;
 }
 
 service Position {
-  rpc Ping(Request) returns(Response);
+  rpc GetPosition(GetPositionRequest) returns(PositionList);
 }
